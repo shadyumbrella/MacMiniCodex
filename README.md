@@ -28,3 +28,4 @@ Basic starter project for a web app using Vite and vanilla JavaScript.
 - `src/styles.css` - base styling
 - `public/` - static assets
 - `tests/` - test files
+- `examples/example.txt` - example placeholder content
