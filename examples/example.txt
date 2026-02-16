@@ -1,6 +1,0 @@
-This is an example file for the starter project.
-
-You can replace this with:
-- sample JSON payloads
-- API request examples
-- seed data templates

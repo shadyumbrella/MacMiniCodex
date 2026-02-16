@@ -1,0 +1,177 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f7f8;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0f766e;
+  --danger: #be123c;
+  --border: #d6dde2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Avenir Next', 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at 20% 0%, #dff5ef, var(--bg) 45%);
+  color: var(--text);
+}
+
+.page {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.hero p {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.grid-two {
+  display: grid;
+  gap: 1rem;
+}
+
+.metricsList p {
+  margin: 0.45rem 0;
+}
+
+.ringWrap {
+  position: relative;
+  width: 220px;
+  max-width: 100%;
+}
+
+.ringWrap strong {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+}
+
+.ringWrap span {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  transform: translateX(-50%);
+  color: var(--muted);
+}
+
+label {
+  display: block;
+  margin-top: 0.7rem;
+  margin-bottom: 0.25rem;
+  color: var(--muted);
+}
+
+input,
+select,
+button {
+  width: 100%;
+  font: inherit;
+  border-radius: 10px;
+}
+
+input,
+select {
+  border: 1px solid var(--border);
+  padding: 0.65rem;
+  background: #fff;
+}
+
+input[type='range'] {
+  padding: 0;
+}
+
+button {
+  border: none;
+  padding: 0.65rem 0.9rem;
+  background: var(--accent);
+  color: #fff;
+  margin-top: 0.65rem;
+}
+
+.formCard {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.narrative {
+  color: var(--muted);
+  margin: 0.7rem 0;
+}
+
+.alerts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.alerts li {
+  border: 1px solid #f3d2dc;
+  border-radius: 10px;
+  padding: 0.7rem;
+  background: #fff6f9;
+}
+
+.alerts p {
+  margin: 0.35rem 0;
+}
+
+.toggleList h3 {
+  margin: 0.2rem 0 0.6rem;
+}
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  margin-bottom: 0.45rem;
+}
+
+.toggleRow input[type='checkbox'] {
+  width: auto;
+}
+
+.chartBox {
+  width: 100%;
+  min-height: 220px;
+}
+
+@media (min-width: 780px) {
+  .grid-two {
+    grid-template-columns: 1fr 1fr;
+  }
+}

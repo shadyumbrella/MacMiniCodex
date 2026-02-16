@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum ExpenseType {
+  fixed
+  variable
+}
+
+enum AssetType {
+  cash
+  investment
+  other
+}
+
+model IncomeSource {
+  id            Int      @id @default(autoincrement())
+  name          String
+  amountMonthly Float
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model ExpenseItem {
+  id            Int         @id @default(autoincrement())
+  name          String
+  amountMonthly Float
+  type          ExpenseType
+  category      String
+  active        Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model Debt {
+  id             Int      @id @default(autoincrement())
+  name           String
+  balance        Float
+  apr            Float
+  minimumPayment Float
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Asset {
+  id        Int       @id @default(autoincrement())
+  name      String
+  amount    Float
+  type      AssetType
+  active    Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Snapshot {
+  id             Int      @id @default(autoincrement())
+  createdAt      DateTime @default(now())
+  incomeMonthly  Float
+  expensesMonthly Float
+  burnRate       Float
+  runwayMonths   Float
+  anxietyScore   Float
+  netWorth       Float
+}
+
+model Alert {
+  id                Int      @id @default(autoincrement())
+  createdAt         DateTime @default(now())
+  type              String
+  severity          String
+  title             String
+  message           String
+  recommendedAction String
+  dismissed         Boolean  @default(false)
+}

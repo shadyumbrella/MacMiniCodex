@@ -1,5 +1,11 @@
 node_modules/
-dist/
-.DS_Store
-.vscode/
+**/node_modules/
 .env
+.env.local
+.DS_Store
+server/dev.db
+server/dev.db-journal
+server/prisma/dev.db
+server/prisma/dev.db-journal
+server/dist/
+web/.next/

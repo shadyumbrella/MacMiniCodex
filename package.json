@@ -1,14 +1,20 @@
 {
-  "name": "web-app-starter",
-  "version": "0.1.0",
+  "name": "macminicodex-financial-clarity-agent",
   "private": true,
-  "type": "module",
+  "version": "0.1.0",
+  "workspaces": [
+    "server",
+    "web"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "concurrently \"npm run dev -w server\" \"npm run dev -w web\"",
+    "dev:lan": "node scripts/dev-lan.mjs",
+    "build": "npm run build -w server && npm run build -w web",
+    "start": "concurrently \"npm run start -w server\" \"npm run start -w web\"",
+    "db:migrate": "npm run migrate -w server",
+    "db:seed": "npm run seed -w server"
   },
   "devDependencies": {
-    "vite": "^5.4.0"
+    "concurrently": "^9.0.1"
   }
 }
